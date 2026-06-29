@@ -10,5 +10,15 @@ class LegalChunk(BaseEntity):
     """
 
     document_id: str
+
+    document_title: str
+
+    document_type: str
+
+    legal_area: str
+
+    source: str
+
     chunk_index: int
+
     content: str

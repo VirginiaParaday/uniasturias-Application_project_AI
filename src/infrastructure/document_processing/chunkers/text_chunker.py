@@ -21,7 +21,17 @@ class TextChunker:
 
             chunk = LegalChunk(
                 document_id=document.id,
+
+                document_title=document.title,
+
+                document_type=document.document_type.value,
+
+                legal_area=document.legal_area.value,
+
+                source=document.source,
+
                 chunk_index=index,
+
                 content=text[start:start + chunk_size],
             )
 
