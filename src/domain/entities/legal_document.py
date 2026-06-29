@@ -2,16 +2,25 @@ from dataclasses import dataclass
 
 from src.domain.entities.base_entity import BaseEntity
 
+from src.domain.value_objects.document_type import DocumentType
+from src.domain.value_objects.legal_area import LegalArea
+from src.domain.value_objects.jurisdiction import Jurisdiction
+from src.domain.value_objects.document_status import DocumentStatus
 
-# @dataclass: Python genera automáticamente una representación legible del objeto.
-@dataclass # Esta clase solo almacena datos.
+
+@dataclass
 class LegalDocument(BaseEntity):
-    """
-    Representa un documento jurídico colombiano.
-    """
 
     title: str
-    document_type: str
-    topic: str
+
+    document_type: DocumentType
+
+    legal_area: LegalArea
+
+    jurisdiction: Jurisdiction
+
+    status: DocumentStatus
+
     content: str
+
     source: str
