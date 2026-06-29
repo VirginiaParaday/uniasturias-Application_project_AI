@@ -9,7 +9,6 @@ from src.domain.value_objects.legal_area import LegalArea
 from src.domain.value_objects.jurisdiction import Jurisdiction
 from src.domain.value_objects.document_status import DocumentStatus
 
-
 @dataclass
 class LegalDocument(BaseEntity):
 
@@ -24,13 +23,5 @@ class LegalDocument(BaseEntity):
     status: DocumentStatus
 
     source: str
-
-    language: str
-
-    country: str
-
-    version: str
-
-    published_at: date | None
 
     content: str

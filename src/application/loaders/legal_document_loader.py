@@ -1,4 +1,3 @@
-from datetime import date
 from pathlib import Path
 
 from src.domain.entities.legal_document import LegalDocument
@@ -25,9 +24,5 @@ class LegalDocumentLoader:
             jurisdiction=Jurisdiction.NACIONAL,
             status=DocumentStatus.VIGENTE,
             source=str(file_path),
-            language="es",
-            country="Colombia",
-            version="1.0",
-            published_at=date(1950, 3, 5),
             content=content,
         )
