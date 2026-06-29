@@ -2,36 +2,38 @@ import time
 
 
 class QueryView:
-    """
-    Vista para realizar consultas jurídicas.
-    """
 
     def show(self, query_use_case):
 
         question = input(
-            "\nConsulta jurídica (escriba 'salir' para volver):\n> "
+            "\nConsulta jurídica (salir para volver):\n> "
         )
 
         if question.lower() == "salir":
             return
 
-        start_time = time.perf_counter()
+        start = time.perf_counter()
 
-        results = query_use_case.execute(question)
+        response = query_use_case.execute(question)
 
-        elapsed_time = time.perf_counter() - start_time
+        elapsed = time.perf_counter() - start
 
         print("\n" + "=" * 70)
-        print("RESULTADOS".center(70))
-        print("=" * 70)
 
-        print(f"Tiempo de búsqueda : {elapsed_time:.4f} segundos")
+        print("RESULTADOS")
 
         print("=" * 70)
 
-        for index, result in enumerate(results, start=1):
+        print(f"Tiempo: {elapsed:.4f} segundos")
 
-            print(f"\nRESULTADO #{index}")
+        print()
+
+        for index, result in enumerate(
+            response.sources,
+            start=1,
+        ):
+
+            print(f"Resultado #{index}")
 
             print("-" * 70)
 
@@ -43,10 +45,18 @@ class QueryView:
 
             print(f"Fuente    : {result.source}")
 
-            print(f"Similitud : {result.similarity * 100:.2f}%")
+            print(f"Similitud : {result.similarity*100:.2f}%")
 
-            print("-" * 70)
+            print()
 
             print(result.content)
 
-        print("\n" + "=" * 70)
+            print()
+
+        print("=" * 70)
+
+        print("CONTEXTO RAG")
+
+        print("=" * 70)
+
+        print(response.context)

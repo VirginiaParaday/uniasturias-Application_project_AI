@@ -1,40 +1,42 @@
-from src.application.dto.search_result_dto import (
-    SearchResultDTO,
+from src.application.dto.search_result_dto import SearchResultDTO
+from src.application.dto.context_dto import ContextDTO
+
+from src.application.services.context_builder_service import (
+    ContextBuilderService,
 )
 
 
 class QueryLegalDocumentsUseCase:
-    """
-    Caso de uso para consultar documentos jurídicos.
-    """
 
     def __init__(
         self,
-        search_service,
+        hybrid_search_service,
         chunk_repository,
     ):
 
-        self.search_service = search_service
+        self.hybrid_search = hybrid_search_service
 
         self.chunk_repository = chunk_repository
 
-    def execute(self, question: str):
+        self.context_builder = ContextBuilderService()
 
-        results = self.search_service.search(question)
+    def execute(self, question):
 
-        response = []
+        search_results = self.hybrid_search.search(question)
 
-        for result in results:
+        results = []
 
-            embedding = result["embedding"]
+        for item in search_results:
 
-            score = result["score"]
+            embedding = item["embedding"]
+
+            score = item["score"]
 
             chunk = self.chunk_repository.find_by_id(
                 embedding.chunk_id
             )
 
-            response.append(
+            results.append(
                 SearchResultDTO(
                     document_title=chunk.document_title,
                     document_type=chunk.document_type,
@@ -45,4 +47,18 @@ class QueryLegalDocumentsUseCase:
                 )
             )
 
-        return response
+        context = self.context_builder.build(
+            [
+                {
+                    "chunk": self.chunk_repository.find_by_id(
+                        item["embedding"].chunk_id
+                    )
+                }
+                for item in search_results
+            ]
+        )
+
+        return ContextDTO(
+            context=context,
+            sources=results,
+        )

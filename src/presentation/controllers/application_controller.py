@@ -8,6 +8,10 @@ from src.application.use_cases.query_legal_documents_use_case import (
     QueryLegalDocumentsUseCase,
 )
 
+from src.application.services.hybrid_search_service import (
+    HybridSearchService,
+)
+
 
 class ApplicationController:
     """
@@ -26,8 +30,13 @@ class ApplicationController:
         self.vector_store = vector_store
         self.chunk_repository = chunk_repository
 
-        self.query_use_case = QueryLegalDocumentsUseCase(
+        hybrid = HybridSearchService(
             search_service,
+            chunk_repository,
+        )
+
+        self.query_use_case = QueryLegalDocumentsUseCase(
+            hybrid,
             chunk_repository,
         )
 
