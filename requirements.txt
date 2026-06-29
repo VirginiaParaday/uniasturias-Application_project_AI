@@ -1,0 +1,83 @@
+# =============================================================================
+
+# JustIA Colombia
+
+# Sistema Inteligente de Consulta Jurídica basado en IA y RAG
+
+#
+
+# Instalar todas las dependencias:
+
+# pip install -r requirements.txt
+
+# =============================================================================
+
+# ===========================
+
+# Procesamiento de Lenguaje Natural (NLP)
+
+# Instalación: pip install spacy
+
+# ===========================
+
+spacy>=3.8.7
+
+# ===========================
+
+# Embeddings
+
+# Instalación: pip install sentence-transformers
+
+# ===========================
+
+sentence-transformers>=5.0.0
+
+# ===========================
+
+# Framework RAG
+
+# Instalación: pip install farm-haystack
+
+# ===========================
+
+farm-haystack>=1.26.4
+
+# ===========================
+
+# Manipulación de datos
+
+# Instalación: pip install pandas
+
+# ===========================
+
+pandas>=2.3.0
+
+# ===========================
+
+# Consola enriquecida
+
+# Instalación: pip install rich
+
+# ===========================
+
+rich>=14.0.0
+
+# ===========================
+
+# Variables de entorno
+
+# Instalación: pip install python-dotenv
+
+# ===========================
+
+python-dotenv>=1.1.1
+
+# ===========================
+
+# Pruebas unitarias
+
+# Instalación: pip install pytest
+
+# ===========================
+
+pytest>=8.4.1
