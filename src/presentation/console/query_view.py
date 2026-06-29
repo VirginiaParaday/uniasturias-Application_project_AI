@@ -31,26 +31,22 @@ class QueryView:
 
         for index, result in enumerate(results, start=1):
 
-            chunk = result["chunk"]
-
-            score = result["score"]
-
             print(f"\nRESULTADO #{index}")
 
             print("-" * 70)
 
-            print(f"Documento : {chunk.document_title}")
+            print(f"Documento : {result.document_title}")
 
-            print(f"Tipo      : {chunk.document_type}")
+            print(f"Tipo      : {result.document_type}")
 
-            print(f"Área      : {chunk.legal_area}")
+            print(f"Área      : {result.legal_area}")
 
-            print(f"Fuente    : {chunk.source}")
+            print(f"Fuente    : {result.source}")
 
-            print(f"Similitud : {score * 100:.2f}%")
+            print(f"Similitud : {result.similarity * 100:.2f}%")
 
             print("-" * 70)
 
-            print(chunk.content)
+            print(result.content)
 
         print("\n" + "=" * 70)

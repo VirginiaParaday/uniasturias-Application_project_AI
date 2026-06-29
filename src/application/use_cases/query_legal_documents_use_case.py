@@ -1,3 +1,8 @@
+from src.application.dto.search_result_dto import (
+    SearchResultDTO,
+)
+
+
 class QueryLegalDocumentsUseCase:
     """
     Caso de uso para consultar documentos jurídicos.
@@ -30,10 +35,14 @@ class QueryLegalDocumentsUseCase:
             )
 
             response.append(
-                {
-                    "chunk": chunk,
-                    "score": score,
-                }
+                SearchResultDTO(
+                    document_title=chunk.document_title,
+                    document_type=chunk.document_type,
+                    legal_area=chunk.legal_area,
+                    source=chunk.source,
+                    similarity=score,
+                    content=chunk.content,
+                )
             )
 
         return response
