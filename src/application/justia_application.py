@@ -24,36 +24,31 @@ class JustIAApplication:
 
     def run(self):
 
-        # Repositorio de documentos
         repository = LegalDocumentMemoryRepository()
 
-        # Servicio de documentos
         service = LegalDocumentService(repository)
 
-        # Cargar el corpus
         corpus_loader = CorpusLoader()
 
         documents, vector_store, chunk_repository = corpus_loader.load(
             Path("data/corpus")
         )
 
-        # Registrar documentos
         for document in documents:
             service.create_document(document)
 
-        # Servicio de búsqueda semántica
         search_service = SemanticSearchService(vector_store)
 
-        print("\n" + "=" * 60)
-        print(Settings.APP_NAME)
-        print("=" * 60)
+        print("\n" + "=" * 70)
+        print(Settings.APP_NAME.center(70))
+        print("=" * 70)
 
-        print(f"Documentos cargados: {len(documents)}")
+        print(f"Corpus cargado : {len(documents)} documentos")
 
         while True:
 
             question = input(
-                "\nEscribe tu pregunta jurídica (o 'salir'): "
+                "\nConsulta jurídica (escriba 'salir' para finalizar):\n> "
             )
 
             if question.lower() == "salir":
@@ -61,9 +56,9 @@ class JustIAApplication:
 
             results = search_service.search(question)
 
-            print("\n" + "=" * 60)
-            print("RESULTADOS")
-            print("=" * 60)
+            print("\n" + "=" * 70)
+            print("RESULTADOS DE LA BÚSQUEDA".center(70))
+            print("=" * 70)
 
             for index, result in enumerate(results, start=1):
 
@@ -75,7 +70,21 @@ class JustIAApplication:
                     embedding.chunk_id
                 )
 
-                print(f"\nResultado #{index}")
-                print(f"Similitud: {score:.4f}")
-                print("-" * 60)
+                print(f"\nRESULTADO #{index}")
+                print("-" * 70)
+
+                print(f"Documento : {chunk.document_title}")
+
+                print(f"Tipo      : {chunk.document_type}")
+
+                print(f"Área      : {chunk.legal_area}")
+
+                print(f"Fuente    : {chunk.source}")
+
+                print(f"Similitud : {score * 100:.2f}%")
+
+                print("-" * 70)
+
                 print(chunk.content)
+
+            print("\n" + "=" * 70)
