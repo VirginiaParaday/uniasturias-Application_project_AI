@@ -1,0 +1,10 @@
+---
+title: Código Civil Colombiano
+type: Código
+area: Derecho Civil
+jurisdiction: Nacional
+status: Vigente
+source: Ministerio de Justicia
+---
+
+El Código Civil regula las relaciones entre las personas, los bienes, las obligaciones, los contratos, la familia y las sucesiones. Sus disposiciones constituyen una de las principales fuentes del derecho privado colombiano.

@@ -1,0 +1,10 @@
+---
+title: Vacaciones Anuales
+type: Concepto Jurídico
+area: Derecho Laboral
+jurisdiction: Nacional
+status: Vigente
+source: Ministerio del Trabajo
+---
+
+Las vacaciones constituyen un descanso remunerado otorgado al trabajador para proteger su salud física y mental. El empleador debe concederlas dentro del año siguiente a aquel en que se causan, conforme a la legislación laboral vigente.

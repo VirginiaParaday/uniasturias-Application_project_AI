@@ -1,9 +1,9 @@
 from pathlib import Path
 
-from src.config.settings import Settings
-
-from src.application.loaders.legal_document_loader import LegalDocumentLoader
+from src.application.loaders.corpus_loader import CorpusLoader
 from src.application.services.legal_document_service import LegalDocumentService
+
+from src.config.settings import Settings
 
 from src.infrastructure.repositories.in_memory.legal_document_memory_repository import (
     LegalDocumentMemoryRepository,
@@ -17,32 +17,21 @@ class JustIAApplication:
 
     def run(self):
 
-        # Crear repositorio
         repository = LegalDocumentMemoryRepository()
 
-        # Crear servicio
         service = LegalDocumentService(repository)
 
-        # Crear cargador
-        loader = LegalDocumentLoader()
+        corpus_loader = CorpusLoader()
 
-        # Cargar documento
-        document = loader.load(
-            Path("data/corpus/labor/codigo_sustantivo_trabajo.txt")
+        documents = corpus_loader.load(
+            Path("data/corpus")
         )
 
-        # Guardar documento
-        service.create_document(document)
+        for document in documents:
+            service.create_document(document)
 
-        # Obtener documentos
-        documents = service.get_documents()
-
-        print("=" * 60)
+        print("\n" + "=" * 60)
         print(Settings.APP_NAME)
         print("=" * 60)
 
         print(f"Documentos cargados: {len(documents)}")
-        print()
-
-        for document in documents:
-            print(document)

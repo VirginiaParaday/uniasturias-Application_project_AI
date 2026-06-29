@@ -1,0 +1,10 @@
+---
+title: Constitución Política de Colombia
+type: Constitución
+area: Derecho Constitucional
+jurisdiction: Nacional
+status: Vigente
+source: Asamblea Nacional Constituyente
+---
+
+La Constitución Política de Colombia es la norma de mayor jerarquía del ordenamiento jurídico. Establece los derechos fundamentales, la organización del Estado, la separación de poderes y los principios que rigen la democracia colombiana.
