@@ -15,10 +15,10 @@ class LegalDocumentMapper:
 
         return LegalDocument(
             title=metadata["title"],
-            document_type=DocumentType.CODIGO,
-            legal_area=LegalArea.LABORAL,
-            jurisdiction=Jurisdiction.NACIONAL,
-            status=DocumentStatus.VIGENTE,
+            document_type=DocumentType(metadata["type"]),
+            legal_area=LegalArea(metadata["area"]),
+            jurisdiction=Jurisdiction(metadata["jurisdiction"]),
+            status=DocumentStatus(metadata["status"]),
             source=metadata["source"],
             content=content,
         )
