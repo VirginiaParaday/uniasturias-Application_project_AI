@@ -1,9 +1,7 @@
-from src.domain.entities.legal_embedding import LegalEmbedding
-
 from src.application.services.chunk_service import ChunkService
 
-from src.infrastructure.ai.embeddings.embedding_generator import (
-    EmbeddingGenerator,
+from src.application.services.embedding_service import (
+    EmbeddingService,
 )
 
 
@@ -16,7 +14,7 @@ class DocumentProcessingService:
 
         self.chunk_service = ChunkService()
 
-        self.embedding_generator = EmbeddingGenerator()
+        self.embedding_service = EmbeddingService()
 
         self.vector_store = vector_store
 
@@ -30,13 +28,8 @@ class DocumentProcessingService:
 
             self.chunk_repository.save(chunk)
 
-            vector = self.embedding_generator.generate(
-                chunk.content
-            )
-
-            embedding = LegalEmbedding(
-                chunk_id=chunk.id,
-                vector=vector.tolist(),
+            embedding = self.embedding_service.generate(
+                chunk
             )
 
             self.vector_store.add(embedding)
