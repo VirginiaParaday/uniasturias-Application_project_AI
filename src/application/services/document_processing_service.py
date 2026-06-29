@@ -1,8 +1,6 @@
 from src.domain.entities.legal_embedding import LegalEmbedding
 
-from src.infrastructure.document_processing.chunkers.text_chunker import (
-    TextChunker,
-)
+from src.application.services.chunk_service import ChunkService
 
 from src.infrastructure.ai.embeddings.embedding_generator import (
     EmbeddingGenerator,
@@ -16,15 +14,17 @@ class DocumentProcessingService:
 
     def __init__(self, vector_store, chunk_repository):
 
-        self.chunker = TextChunker()
+        self.chunk_service = ChunkService()
+
         self.embedding_generator = EmbeddingGenerator()
 
         self.vector_store = vector_store
+
         self.chunk_repository = chunk_repository
 
     def process(self, document):
 
-        chunks = self.chunker.chunk(document)
+        chunks = self.chunk_service.generate(document)
 
         for chunk in chunks:
 
