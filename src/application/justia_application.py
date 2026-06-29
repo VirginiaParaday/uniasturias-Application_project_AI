@@ -7,7 +7,6 @@ class JustIAApplication:
     def run(self):
 
         document = LegalDocument(
-            id="DOC-001",
             title="Código Sustantivo del Trabajo",
             document_type="Código",
             topic="Derecho Laboral",
