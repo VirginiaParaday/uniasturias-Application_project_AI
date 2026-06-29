@@ -1,7 +1,4 @@
 from pathlib import Path
-import time
-
-from src.config.settings import Settings
 
 from src.application.loaders.corpus_loader import CorpusLoader
 
@@ -11,6 +8,10 @@ from src.application.services.semantic_search_service import (
 
 from src.application.services.legal_document_service import (
     LegalDocumentService,
+)
+
+from src.presentation.controllers.application_controller import (
+    ApplicationController,
 )
 
 from src.infrastructure.repositories.in_memory.legal_document_memory_repository import (
@@ -25,81 +26,33 @@ class JustIAApplication:
 
     def run(self):
 
+        # Repositorio de documentos
         repository = LegalDocumentMemoryRepository()
 
-        service = LegalDocumentService(repository)
+        # Servicio de documentos
+        document_service = LegalDocumentService(repository)
 
+        # Cargar el corpus
         corpus_loader = CorpusLoader()
 
         documents, vector_store, chunk_repository = corpus_loader.load(
             Path("data/corpus")
         )
 
+        # Registrar documentos
         for document in documents:
-            service.create_document(document)
+            document_service.create_document(document)
 
+        # Servicio de búsqueda
         search_service = SemanticSearchService(vector_store)
 
-        print("\n" + "=" * 70)
-        print(Settings.APP_NAME.center(70))
-        print("=" * 70)
+        # Controlador principal
+        controller = ApplicationController(
+            documents=documents,
+            vector_store=vector_store,
+            chunk_repository=chunk_repository,
+            search_service=search_service,
+        )
 
-        print(f"Corpus cargado     : {len(documents)} documentos")
-        print(f"Chunks indexados   : {len(chunk_repository.find_all())}")
-        print(f"Embeddings         : {len(vector_store.get_all())}")
-        print("Modelo IA          : paraphrase-multilingual-MiniLM-L12-v2")
-
-        print("=" * 70)
-
-        while True:
-
-            question = input(
-                "\nConsulta jurídica (escriba 'salir' para finalizar):\n> "
-            )
-
-            if question.lower() == "salir":
-                break
-
-            start_time = time.perf_counter()
-
-            results = search_service.search(question)
-
-            elapsed_time = time.perf_counter() - start_time
-
-            print("\n" + "=" * 70)
-            print("RESULTADOS DE LA BÚSQUEDA".center(70))
-            print("=" * 70)
-
-            print(f"Tiempo de búsqueda : {elapsed_time:.4f} segundos")
-
-            print("=" * 70)
-
-            for index, result in enumerate(results, start=1):
-
-                embedding = result["embedding"]
-
-                score = result["score"]
-
-                chunk = chunk_repository.find_by_id(
-                    embedding.chunk_id
-                )
-
-                print(f"\nRESULTADO #{index}")
-
-                print("-" * 70)
-
-                print(f"Documento : {chunk.document_title}")
-
-                print(f"Tipo      : {chunk.document_type}")
-
-                print(f"Área      : {chunk.legal_area}")
-
-                print(f"Fuente    : {chunk.source}")
-
-                print(f"Similitud : {score * 100:.2f}%")
-
-                print("-" * 70)
-
-                print(chunk.content)
-
-            print("\n" + "=" * 70)
+        # Iniciar aplicación
+        controller.run()
