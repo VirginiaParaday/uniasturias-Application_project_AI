@@ -1,3 +1,10 @@
 * Clean Architecture
 * Mapa de Componentes.
 * Guía de Estándares de Desarrollo
+
+
+> ¿Qué son las vacaciones?
+
+> ¿Qué regula el Código Civil?
+
+> ¿Qué es la Constitución?

@@ -1,9 +1,6 @@
 from pathlib import Path
 
 from src.application.mappers.legal_document_mapper import LegalDocumentMapper
-from src.application.services.semantic_search_service import (
-    SemanticSearchService,
-)
 
 from src.domain.entities.legal_embedding import LegalEmbedding
 
@@ -27,32 +24,23 @@ from src.infrastructure.ai.embeddings.embedding_generator import (
     EmbeddingGenerator,
 )
 
-from src.infrastructure.vector_store.in_memory_vector_store import (
-    InMemoryVectorStore,
-)
-
-from src.infrastructure.repositories.in_memory.legal_chunk_memory_repository import (
-    LegalChunkMemoryRepository,
-)
-
 
 class LegalDocumentLoader:
     """
-    Carga documentos jurídicos.
+    Carga un documento jurídico y lo indexa.
     """
 
-    def __init__(self):
+    def __init__(self, vector_store, chunk_repository):
 
         self.reader = TextFileReader()
         self.parser = YamlFrontMatterParser()
         self.cleaner = TextCleaner()
         self.mapper = LegalDocumentMapper()
         self.chunker = TextChunker()
-
         self.embedding_generator = EmbeddingGenerator()
 
-        self.vector_store = InMemoryVectorStore()
-        self.chunk_repository = LegalChunkMemoryRepository()
+        self.vector_store = vector_store
+        self.chunk_repository = chunk_repository
 
     def load(self, file_path: Path):
 
@@ -78,27 +66,5 @@ class LegalDocumentLoader:
             )
 
             self.vector_store.add(embedding)
-
-        print("\n" + "=" * 60)
-        print("JUSTIA COLOMBIA")
-        print("=" * 60)
-
-        question = input("\nEscribe tu pregunta jurídica:\n> ")
-
-        search_service = SemanticSearchService(self.vector_store)
-
-        result, score = search_service.search(question)
-
-        chunk = self.chunk_repository.find_by_id(result.chunk_id)
-
-        print("\n" + "=" * 60)
-        print("RESPUESTA")
-        print("=" * 60)
-
-        print(f"Similitud: {score:.4f}")
-
-        print("\nRespuesta:\n")
-
-        print(chunk.content)
 
         return document
