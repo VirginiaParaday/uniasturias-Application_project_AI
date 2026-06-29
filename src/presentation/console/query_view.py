@@ -6,7 +6,7 @@ class QueryView:
     Vista para realizar consultas jurídicas.
     """
 
-    def show(self, search_service, chunk_repository):
+    def show(self, query_use_case):
 
         question = input(
             "\nConsulta jurídica (escriba 'salir' para volver):\n> "
@@ -17,7 +17,7 @@ class QueryView:
 
         start_time = time.perf_counter()
 
-        results = search_service.search(question)
+        results = query_use_case.execute(question)
 
         elapsed_time = time.perf_counter() - start_time
 
@@ -31,13 +31,9 @@ class QueryView:
 
         for index, result in enumerate(results, start=1):
 
-            embedding = result["embedding"]
+            chunk = result["chunk"]
 
             score = result["score"]
-
-            chunk = chunk_repository.find_by_id(
-                embedding.chunk_id
-            )
 
             print(f"\nRESULTADO #{index}")
 

@@ -4,6 +4,10 @@ from src.presentation.console.documents_view import DocumentsView
 from src.presentation.console.statistics_view import StatisticsView
 from src.presentation.console.rebuild_index_view import RebuildIndexView
 
+from src.application.use_cases.query_legal_documents_use_case import (
+    QueryLegalDocumentsUseCase,
+)
+
 
 class ApplicationController:
     """
@@ -21,7 +25,11 @@ class ApplicationController:
         self.documents = documents
         self.vector_store = vector_store
         self.chunk_repository = chunk_repository
-        self.search_service = search_service
+
+        self.query_use_case = QueryLegalDocumentsUseCase(
+            search_service,
+            chunk_repository,
+        )
 
         self.main_menu = MainMenu()
 
@@ -44,8 +52,7 @@ class ApplicationController:
                 case "1":
 
                     self.query_view.show(
-                        self.search_service,
-                        self.chunk_repository,
+                        self.query_use_case,
                     )
 
                 case "2":
