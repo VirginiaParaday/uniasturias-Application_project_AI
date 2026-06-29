@@ -1,5 +1,7 @@
 from dataclasses import dataclass
 
+from datetime import date
+
 from src.domain.entities.base_entity import BaseEntity
 
 from src.domain.value_objects.document_type import DocumentType

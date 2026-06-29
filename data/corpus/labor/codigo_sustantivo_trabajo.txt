@@ -1,15 +1,14 @@
-Título: Código Sustantivo del Trabajo
-
-Tipo: Código
-
-Área: Derecho Laboral
-
-Jurisdicción: Nacional
-
-Estado: Vigente
-
-Fuente: Ministerio de Justicia
-
-Contenido:
+---
+title: Código Sustantivo del Trabajo
+type: Código
+area: Laboral
+jurisdiction: Nacional
+status: Vigente
+country: Colombia
+language: es
+source: Ministerio de Justicia
+version: "1.0"
+published_at: 1950-03-05
+---
 
 Todo trabajador tiene derecho a vacaciones remuneradas de acuerdo con la legislación laboral colombiana.
