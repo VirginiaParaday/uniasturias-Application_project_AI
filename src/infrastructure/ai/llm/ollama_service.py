@@ -1,27 +1,40 @@
 import requests
 
+from src.config.ai_settings import AISettings
+
 
 class OllamaService:
 
     def __init__(self):
 
-        self.url = "http://localhost:11434/api/generate"
+        self.url = AISettings.OLLAMA_URL
 
-        self.model = "llama3"
+        self.model = AISettings.MODEL
 
     def generate(self, prompt):
 
-        response = requests.post(
+        try:
 
-            self.url,
+            response = requests.post(
 
-            json={
-                "model": self.model,
-                "prompt": prompt,
-                "stream": False,
-            },
-        )
+                self.url,
 
-        data = response.json()
+                json={
+                    "model": self.model,
+                    "prompt": prompt,
+                    "stream": False,
+                    "options": {
+                        "temperature": AISettings.TEMPERATURE,
+                    },
+                },
 
-        return data["response"]
+                timeout=120,
+            )
+
+            response.raise_for_status()
+
+            return response.json()["response"]
+
+        except Exception as error:
+
+            return f"Error al conectar con Ollama:\n\n{error}"

@@ -1,8 +1,12 @@
 from src.application.dto.search_result_dto import SearchResultDTO
-from src.application.dto.context_dto import ContextDTO
+from src.application.dto.rag_response_dto import RagResponseDTO
 
 from src.application.services.context_builder_service import (
     ContextBuilderService,
+)
+
+from src.application.services.rag_service import (
+    RAGService,
 )
 
 
@@ -20,45 +24,59 @@ class QueryLegalDocumentsUseCase:
 
         self.context_builder = ContextBuilderService()
 
+        self.rag = RAGService()
+
     def execute(self, question):
 
         search_results = self.hybrid_search.search(question)
 
-        results = []
+        sources = []
 
-        for item in search_results:
+        chunks = []
 
-            embedding = item["embedding"]
+        for result in search_results:
 
-            score = item["score"]
+            embedding = result["embedding"]
+
+            score = result["score"]
 
             chunk = self.chunk_repository.find_by_id(
                 embedding.chunk_id
             )
 
-            results.append(
+            chunks.append(
+                {
+                    "chunk": chunk
+                }
+            )
+
+            sources.append(
+
                 SearchResultDTO(
+
                     document_title=chunk.document_title,
+
                     document_type=chunk.document_type,
+
                     legal_area=chunk.legal_area,
+
                     source=chunk.source,
+
                     similarity=score,
+
                     content=chunk.content,
                 )
             )
 
-        context = self.context_builder.build(
-            [
-                {
-                    "chunk": self.chunk_repository.find_by_id(
-                        item["embedding"].chunk_id
-                    )
-                }
-                for item in search_results
-            ]
+        context = self.context_builder.build(chunks)
+
+        answer = self.rag.answer(
+            question,
+            context,
         )
 
-        return ContextDTO(
+        return RagResponseDTO(
+            answer=answer,
             context=context,
-            sources=results,
+            sources=sources,
         )

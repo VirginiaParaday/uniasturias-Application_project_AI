@@ -18,45 +18,31 @@ class QueryView:
 
         elapsed = time.perf_counter() - start
 
-        print("\n" + "=" * 70)
+        print("\n" + "=" * 80)
+        print("RESPUESTA IA")
+        print("=" * 80)
 
-        print("RESULTADOS")
+        print(response.answer)
 
-        print("=" * 70)
+        print("\n" + "=" * 80)
+        print("FUENTES")
+        print("=" * 80)
 
-        print(f"Tiempo: {elapsed:.4f} segundos")
-
-        print()
-
-        for index, result in enumerate(
+        for index, source in enumerate(
             response.sources,
             start=1,
         ):
 
-            print(f"Resultado #{index}")
+            print(f"\n{index}.")
 
-            print("-" * 70)
+            print(f"Documento : {source.document_title}")
 
-            print(f"Documento : {result.document_title}")
+            print(f"Tipo      : {source.document_type}")
 
-            print(f"Tipo      : {result.document_type}")
+            print(f"Área      : {source.legal_area}")
 
-            print(f"Área      : {result.legal_area}")
+            print(f"Fuente    : {source.source}")
 
-            print(f"Fuente    : {result.source}")
+            print(f"Similitud : {source.similarity*100:.2f}%")
 
-            print(f"Similitud : {result.similarity*100:.2f}%")
-
-            print()
-
-            print(result.content)
-
-            print()
-
-        print("=" * 70)
-
-        print("CONTEXTO RAG")
-
-        print("=" * 70)
-
-        print(response.context)
+        print("\nTiempo:", round(elapsed, 3), "segundos")
