@@ -1,5 +1,7 @@
 from src.config.settings import Settings
 
+from src.application.services.document_service import DocumentService
+
 from src.domain.entities.legal_document import LegalDocument
 
 from src.domain.value_objects.document_type import DocumentType
@@ -18,6 +20,8 @@ class JustIAApplication:
 
         repository = LegalDocumentMemoryRepository()
 
+        service = DocumentService(repository)
+
         document = LegalDocument(
             title="Código Sustantivo del Trabajo",
             document_type=DocumentType.CODIGO,
@@ -28,14 +32,16 @@ class JustIAApplication:
             source="Ministerio de Justicia",
         )
 
-        repository.save(document)
+        service.create_document(document)
+
+        documents = service.get_documents()
 
         print("=" * 60)
         print(Settings.APP_NAME)
         print("=" * 60)
 
-        print(f"Documentos cargados: {len(repository.find_all())}")
-
+        print(f"Documentos cargados: {len(documents)}")
         print()
 
-        print(repository.find_all()[0])
+        for document in documents:
+            print(document)
