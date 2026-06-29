@@ -14,6 +14,10 @@ from src.infrastructure.document_processing.cleaners.text_cleaner import (
     TextCleaner,
 )
 
+from src.infrastructure.document_processing.chunkers.text_chunker import (
+    TextChunker,
+)
+
 
 class LegalDocumentLoader:
     """
@@ -24,6 +28,7 @@ class LegalDocumentLoader:
         self.reader = TextFileReader()
         self.parser = YamlFrontMatterParser()
         self.cleaner = TextCleaner()
+        self.chunker = TextChunker()
         self.mapper = LegalDocumentMapper()
 
     def load(self, file_path: Path):
@@ -34,4 +39,9 @@ class LegalDocumentLoader:
 
         content = self.cleaner.clean(content)
 
+        chunks = self.chunker.chunk(content)
+
+        print(f"Chunks generados: {len(chunks)}")
+
         return self.mapper.map(metadata, content)
+        
