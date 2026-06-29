@@ -79,11 +79,13 @@ class LegalDocumentLoader:
 
             self.vector_store.add(embedding)
 
-        search_service = SemanticSearchService(
-            self.vector_store
-        )
+        print("\n" + "=" * 60)
+        print("JUSTIA COLOMBIA")
+        print("=" * 60)
 
-        question = "¿Qué dice la ley sobre vacaciones?"
+        question = input("\nEscribe tu pregunta jurídica:\n> ")
+
+        search_service = SemanticSearchService(self.vector_store)
 
         result, score = search_service.search(question)
 
@@ -93,10 +95,9 @@ class LegalDocumentLoader:
         print("RESPUESTA")
         print("=" * 60)
 
-        print(f"Pregunta : {question}")
         print(f"Similitud: {score:.4f}")
 
-        print("\nRespuesta encontrada:\n")
+        print("\nRespuesta:\n")
 
         print(chunk.content)
 
