@@ -21,6 +21,14 @@ class LegalDocument(BaseEntity):
 
     status: DocumentStatus
 
-    content: str
-
     source: str
+
+    language: str
+
+    country: str
+
+    version: str
+
+    published_at: date | None
+
+    content: str
