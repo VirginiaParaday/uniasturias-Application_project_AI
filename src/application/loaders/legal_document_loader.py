@@ -43,7 +43,13 @@ class LegalDocumentLoader:
 
         chunks = self.chunker.chunk(document)
 
-        print(f"Documento: {document.title}")
-        print(f"Chunks generados: {len(chunks)}")
+        print("\n" + "=" * 60)
+        print("CHUNKS")
+        print("=" * 60)
+
+        for chunk in chunks:
+            print(f"\nChunk #{chunk.chunk_index}")
+            print("-" * 60)
+            print(chunk.content)
 
         return document
