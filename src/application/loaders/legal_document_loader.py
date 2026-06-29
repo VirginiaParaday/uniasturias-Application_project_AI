@@ -28,8 +28,8 @@ class LegalDocumentLoader:
         self.reader = TextFileReader()
         self.parser = YamlFrontMatterParser()
         self.cleaner = TextCleaner()
-        self.chunker = TextChunker()
         self.mapper = LegalDocumentMapper()
+        self.chunker = TextChunker()
 
     def load(self, file_path: Path):
 
@@ -39,9 +39,11 @@ class LegalDocumentLoader:
 
         content = self.cleaner.clean(content)
 
-        chunks = self.chunker.chunk(content)
+        document = self.mapper.map(metadata, content)
 
+        chunks = self.chunker.chunk(document)
+
+        print(f"Documento: {document.title}")
         print(f"Chunks generados: {len(chunks)}")
 
-        return self.mapper.map(metadata, content)
-        
+        return document

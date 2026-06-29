@@ -1,13 +1,30 @@
+from src.domain.entities.legal_chunk import LegalChunk
+from src.domain.entities.legal_document import LegalDocument
+
+
 class TextChunker:
     """
-    Divide un texto en fragmentos.
+    Divide un documento jurídico en fragmentos.
     """
 
-    def chunk(self, text: str, chunk_size: int = 500) -> list[str]:
+    def chunk(
+        self,
+        document: LegalDocument,
+        chunk_size: int = 500,
+    ) -> list[LegalChunk]:
 
         chunks = []
 
-        for i in range(0, len(text), chunk_size):
-            chunks.append(text[i:i + chunk_size])
+        text = document.content
+
+        for index, start in enumerate(range(0, len(text), chunk_size)):
+
+            chunk = LegalChunk(
+                document_id=document.id,
+                chunk_index=index,
+                content=text[start:start + chunk_size],
+            )
+
+            chunks.append(chunk)
 
         return chunks
