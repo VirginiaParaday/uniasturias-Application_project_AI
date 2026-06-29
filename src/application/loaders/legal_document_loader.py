@@ -10,24 +10,28 @@ from src.infrastructure.document_processing.parsers.yaml_front_matter_parser imp
     YamlFrontMatterParser,
 )
 
+from src.infrastructure.document_processing.cleaners.text_cleaner import (
+    TextCleaner,
+)
+
 
 class LegalDocumentLoader:
     """
-    Carga documentos jurídicos desde archivos de texto.
+    Carga documentos jurídicos.
     """
 
     def __init__(self):
         self.reader = TextFileReader()
         self.parser = YamlFrontMatterParser()
+        self.cleaner = TextCleaner()
         self.mapper = LegalDocumentMapper()
 
     def load(self, file_path: Path):
 
-        # Leer el archivo
         text = self.reader.read(file_path)
 
-        # Separar metadatos y contenido
         metadata, content = self.parser.parse(text)
 
-        # Convertir a entidad del dominio
+        content = self.cleaner.clean(content)
+
         return self.mapper.map(metadata, content)
