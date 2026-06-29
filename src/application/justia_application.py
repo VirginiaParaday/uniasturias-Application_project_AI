@@ -1,13 +1,9 @@
+from pathlib import Path
+
 from src.config.settings import Settings
 
-from src.application.services.document_service import DocumentService
-
-from src.domain.entities.legal_document import LegalDocument
-
-from src.domain.value_objects.document_type import DocumentType
-from src.domain.value_objects.legal_area import LegalArea
-from src.domain.value_objects.jurisdiction import Jurisdiction
-from src.domain.value_objects.document_status import DocumentStatus
+from src.application.loaders.legal_document_loader import LegalDocumentLoader
+from src.application.services.legal_document_service import LegalDocumentService
 
 from src.infrastructure.repositories.in_memory.legal_document_memory_repository import (
     LegalDocumentMemoryRepository,
@@ -15,25 +11,30 @@ from src.infrastructure.repositories.in_memory.legal_document_memory_repository 
 
 
 class JustIAApplication:
+    """
+    Clase principal de la aplicación.
+    """
 
     def run(self):
 
+        # Crear repositorio
         repository = LegalDocumentMemoryRepository()
 
-        service = DocumentService(repository)
+        # Crear servicio
+        service = LegalDocumentService(repository)
 
-        document = LegalDocument(
-            title="Código Sustantivo del Trabajo",
-            document_type=DocumentType.CODIGO,
-            legal_area=LegalArea.LABORAL,
-            jurisdiction=Jurisdiction.NACIONAL,
-            status=DocumentStatus.VIGENTE,
-            content="Todo trabajador tiene derecho a vacaciones remuneradas.",
-            source="Ministerio de Justicia",
+        # Crear cargador
+        loader = LegalDocumentLoader()
+
+        # Cargar documento
+        document = loader.load(
+            Path("data/corpus/labor/codigo_sustantivo_trabajo.txt")
         )
 
+        # Guardar documento
         service.create_document(document)
 
+        # Obtener documentos
         documents = service.get_documents()
 
         print("=" * 60)
