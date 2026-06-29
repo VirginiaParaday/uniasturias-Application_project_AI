@@ -24,21 +24,24 @@ class JustIAApplication:
 
     def run(self):
 
-        # Repositorio y servicio de documentos
+        # Repositorio de documentos
         repository = LegalDocumentMemoryRepository()
+
+        # Servicio de documentos
         service = LegalDocumentService(repository)
 
-        # Cargar todo el corpus
+        # Cargar el corpus
         corpus_loader = CorpusLoader()
 
         documents, vector_store, chunk_repository = corpus_loader.load(
             Path("data/corpus")
         )
 
+        # Registrar documentos
         for document in documents:
             service.create_document(document)
 
-        # Crear servicio de búsqueda
+        # Servicio de búsqueda semántica
         search_service = SemanticSearchService(vector_store)
 
         print("\n" + "=" * 60)
@@ -56,16 +59,23 @@ class JustIAApplication:
             if question.lower() == "salir":
                 break
 
-            embedding, score = search_service.search(question)
-
-            chunk = chunk_repository.find_by_id(
-                embedding.chunk_id
-            )
+            results = search_service.search(question)
 
             print("\n" + "=" * 60)
-            print("RESPUESTA")
+            print("RESULTADOS")
             print("=" * 60)
 
-            print(f"Similitud: {score:.4f}\n")
+            for index, result in enumerate(results, start=1):
 
-            print(chunk.content)
+                embedding = result["embedding"]
+
+                score = result["score"]
+
+                chunk = chunk_repository.find_by_id(
+                    embedding.chunk_id
+                )
+
+                print(f"\nResultado #{index}")
+                print(f"Similitud: {score:.4f}")
+                print("-" * 60)
+                print(chunk.content)

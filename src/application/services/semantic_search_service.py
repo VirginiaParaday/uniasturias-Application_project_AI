@@ -4,27 +4,23 @@ from src.infrastructure.ai.embeddings.embedding_generator import (
     EmbeddingGenerator,
 )
 
-from src.infrastructure.vector_store.in_memory_vector_store import (
-    InMemoryVectorStore,
-)
-
 
 class SemanticSearchService:
     """
-    Realiza búsquedas semánticas sobre los embeddings.
+    Realiza búsquedas semánticas sobre el índice vectorial.
     """
 
-    def __init__(self, vector_store: InMemoryVectorStore):
+    def __init__(self, vector_store):
 
         self.embedding_generator = EmbeddingGenerator()
+
         self.vector_store = vector_store
 
-    def search(self, query: str):
+    def search(self, query: str, top_k: int = 3):
 
         query_vector = self.embedding_generator.generate(query)
 
-        best_embedding = None
-        best_score = -1
+        results = []
 
         for embedding in self.vector_store.get_all():
 
@@ -33,8 +29,16 @@ class SemanticSearchService:
                 [embedding.vector],
             )[0][0]
 
-            if score > best_score:
-                best_score = score
-                best_embedding = embedding
+            results.append(
+                {
+                    "embedding": embedding,
+                    "score": score,
+                }
+            )
 
-        return best_embedding, best_score
+        results.sort(
+            key=lambda item: item["score"],
+            reverse=True,
+        )
+
+        return results[:top_k]
