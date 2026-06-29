@@ -1,6 +1,9 @@
 from pathlib import Path
 
 from src.application.mappers.legal_document_mapper import LegalDocumentMapper
+from src.application.services.semantic_search_service import (
+    SemanticSearchService,
+)
 
 from src.domain.entities.legal_embedding import LegalEmbedding
 
@@ -35,29 +38,27 @@ class LegalDocumentLoader:
     """
 
     def __init__(self):
+
         self.reader = TextFileReader()
         self.parser = YamlFrontMatterParser()
         self.cleaner = TextCleaner()
         self.mapper = LegalDocumentMapper()
         self.chunker = TextChunker()
+
         self.embedding_generator = EmbeddingGenerator()
+
         self.vector_store = InMemoryVectorStore()
 
     def load(self, file_path: Path):
 
-        # Leer archivo
         text = self.reader.read(file_path)
 
-        # Separar metadatos y contenido
         metadata, content = self.parser.parse(text)
 
-        # Limpiar contenido
         content = self.cleaner.clean(content)
 
-        # Crear documento
         document = self.mapper.map(metadata, content)
 
-        # Generar chunks
         chunks = self.chunker.chunk(document)
 
         print("\n" + "=" * 60)
@@ -70,15 +71,15 @@ class LegalDocumentLoader:
             print("-" * 60)
             print(chunk.content)
 
-            # Generar embedding
-            vector = self.embedding_generator.generate(chunk.content)
+            vector = self.embedding_generator.generate(
+                chunk.content
+            )
 
             embedding = LegalEmbedding(
                 chunk_id=chunk.id,
                 vector=vector.tolist(),
             )
 
-            # Guardar embedding
             self.vector_store.add(embedding)
 
             print("\nEmbedding generado")
@@ -90,5 +91,21 @@ class LegalDocumentLoader:
         print(
             f"Embeddings almacenados: {len(self.vector_store.get_all())}"
         )
+
+        search_service = SemanticSearchService(
+            self.vector_store
+        )
+
+        question = "¿Qué dice la ley sobre vacaciones?"
+
+        result, score = search_service.search(question)
+
+        print("\n" + "=" * 60)
+        print("BÚSQUEDA SEMÁNTICA")
+        print("=" * 60)
+
+        print(f"Pregunta : {question}")
+        print(f"Similitud: {score:.4f}")
+        print(f"Chunk ID : {result.chunk_id}")
 
         return document

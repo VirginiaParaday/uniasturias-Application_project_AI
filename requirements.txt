@@ -84,6 +84,16 @@ pytest>=8.4.1
 
 # ===========================
 
+# Aprendizaje automático
+
+# Instalación: pip install scikit-learn
+
+# ===========================
+
+scikit-learn>=1.6.1
+
+# ===========================
+
 # Procesamiento YAML
 
 # Instalación: pip install pyyaml
