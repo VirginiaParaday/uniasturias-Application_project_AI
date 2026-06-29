@@ -1,18 +1,22 @@
 from src.config.settings import Settings
+from src.domain.entities.legal_document import LegalDocument
 
 
 class JustIAApplication:
-    """Clase principal de la aplicación."""
 
     def run(self):
+
+        document = LegalDocument(
+            id="DOC-001",
+            title="Código Sustantivo del Trabajo",
+            document_type="Código",
+            topic="Derecho Laboral",
+            content="Todo trabajador tiene derecho a vacaciones remuneradas.",
+            source="Ministerio de Justicia"
+        )
+
         print("=" * 60)
         print(Settings.APP_NAME)
-        print(f"Versión: {Settings.APP_VERSION}")
         print("=" * 60)
 
-        print(f"Entorno : {Settings.APP_ENV}")
-        print(f"Debug   : {Settings.APP_DEBUG}")
-        print(f"Datos   : {Settings.DATA_PATH}")
-        print(f"Docs    : {Settings.DOCS_PATH}")
-
-        print("\nAplicación iniciada correctamente.")
+        print(document)
