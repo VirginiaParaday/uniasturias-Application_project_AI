@@ -18,6 +18,10 @@ from src.infrastructure.document_processing.chunkers.text_chunker import (
     TextChunker,
 )
 
+from src.infrastructure.ai.embeddings.embedding_generator import (
+    EmbeddingGenerator,
+)
+
 
 class LegalDocumentLoader:
     """
@@ -30,6 +34,7 @@ class LegalDocumentLoader:
         self.cleaner = TextCleaner()
         self.mapper = LegalDocumentMapper()
         self.chunker = TextChunker()
+        self.embedding_generator = EmbeddingGenerator()
 
     def load(self, file_path: Path):
 
@@ -48,8 +53,17 @@ class LegalDocumentLoader:
         print("=" * 60)
 
         for chunk in chunks:
+
+            embedding = self.embedding_generator.generate(
+                chunk.content
+            )
+
             print(f"\nChunk #{chunk.chunk_index}")
             print("-" * 60)
             print(chunk.content)
+
+            print("\nEmbedding generado")
+
+            print(f"Dimensiones: {len(embedding)}")
 
         return document
