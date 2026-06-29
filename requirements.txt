@@ -81,3 +81,13 @@ python-dotenv>=1.1.1
 # ===========================
 
 pytest>=8.4.1
+
+# ===========================
+
+# Procesamiento YAML
+
+# Instalación: pip install pyyaml
+
+# ===========================
+
+pyyaml>=6.0.2

@@ -1,5 +1,8 @@
 from pathlib import Path
 
+from src.infrastructure.document_processing.parsers.yaml_front_matter_parser import (
+    YamlFrontMatterParser,
+)
 from src.infrastructure.document_processing.readers.text_file_reader import (
     TextFileReader,
 )
@@ -19,10 +22,15 @@ class LegalDocumentLoader:
 
     def __init__(self):
         self.reader = TextFileReader()
+        self.parser = YamlFrontMatterParser()
 
     def load(self, file_path: Path) -> LegalDocument:
 
-        content = self.reader.read(file_path)
+        text = self.reader.read(file_path)
+        metadata, content = self.parser.parse(text)
+
+        print(metadata)
+        print(content)
 
         return LegalDocument(
             title=file_path.stem.replace("_", " ").title(),
