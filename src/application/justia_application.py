@@ -1,4 +1,5 @@
 from pathlib import Path
+import time
 
 from src.config.settings import Settings
 
@@ -43,7 +44,12 @@ class JustIAApplication:
         print(Settings.APP_NAME.center(70))
         print("=" * 70)
 
-        print(f"Corpus cargado : {len(documents)} documentos")
+        print(f"Corpus cargado     : {len(documents)} documentos")
+        print(f"Chunks indexados   : {len(chunk_repository.find_all())}")
+        print(f"Embeddings         : {len(vector_store.get_all())}")
+        print("Modelo IA          : paraphrase-multilingual-MiniLM-L12-v2")
+
+        print("=" * 70)
 
         while True:
 
@@ -54,10 +60,18 @@ class JustIAApplication:
             if question.lower() == "salir":
                 break
 
+            start_time = time.perf_counter()
+
             results = search_service.search(question)
+
+            elapsed_time = time.perf_counter() - start_time
 
             print("\n" + "=" * 70)
             print("RESULTADOS DE LA BÚSQUEDA".center(70))
+            print("=" * 70)
+
+            print(f"Tiempo de búsqueda : {elapsed_time:.4f} segundos")
+
             print("=" * 70)
 
             for index, result in enumerate(results, start=1):
@@ -71,6 +85,7 @@ class JustIAApplication:
                 )
 
                 print(f"\nRESULTADO #{index}")
+
                 print("-" * 70)
 
                 print(f"Documento : {chunk.document_title}")
