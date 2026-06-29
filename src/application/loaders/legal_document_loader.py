@@ -31,6 +31,10 @@ from src.infrastructure.vector_store.in_memory_vector_store import (
     InMemoryVectorStore,
 )
 
+from src.infrastructure.repositories.in_memory.legal_chunk_memory_repository import (
+    LegalChunkMemoryRepository,
+)
+
 
 class LegalDocumentLoader:
     """
@@ -48,6 +52,7 @@ class LegalDocumentLoader:
         self.embedding_generator = EmbeddingGenerator()
 
         self.vector_store = InMemoryVectorStore()
+        self.chunk_repository = LegalChunkMemoryRepository()
 
     def load(self, file_path: Path):
 
@@ -61,19 +66,11 @@ class LegalDocumentLoader:
 
         chunks = self.chunker.chunk(document)
 
-        print("\n" + "=" * 60)
-        print("CHUNKS")
-        print("=" * 60)
-
         for chunk in chunks:
 
-            print(f"\nChunk #{chunk.chunk_index}")
-            print("-" * 60)
-            print(chunk.content)
+            self.chunk_repository.save(chunk)
 
-            vector = self.embedding_generator.generate(
-                chunk.content
-            )
+            vector = self.embedding_generator.generate(chunk.content)
 
             embedding = LegalEmbedding(
                 chunk_id=chunk.id,
@@ -81,16 +78,6 @@ class LegalDocumentLoader:
             )
 
             self.vector_store.add(embedding)
-
-            print("\nEmbedding generado")
-            print(f"Dimensiones: {len(vector)}")
-
-        print("\n" + "=" * 60)
-        print("VECTOR STORE")
-        print("=" * 60)
-        print(
-            f"Embeddings almacenados: {len(self.vector_store.get_all())}"
-        )
 
         search_service = SemanticSearchService(
             self.vector_store
@@ -100,12 +87,17 @@ class LegalDocumentLoader:
 
         result, score = search_service.search(question)
 
+        chunk = self.chunk_repository.find_by_id(result.chunk_id)
+
         print("\n" + "=" * 60)
-        print("BÚSQUEDA SEMÁNTICA")
+        print("RESPUESTA")
         print("=" * 60)
 
         print(f"Pregunta : {question}")
         print(f"Similitud: {score:.4f}")
-        print(f"Chunk ID : {result.chunk_id}")
+
+        print("\nRespuesta encontrada:\n")
+
+        print(chunk.content)
 
         return document
